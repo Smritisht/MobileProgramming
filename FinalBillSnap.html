@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>BillSnapAI - Smart Expense Tracker</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 30px;
+      background: #f7f9fc;
+    }
+    .section {
+      background: #fff;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    #expensesList div {
+      margin: 5px 0;
+      padding: 10px;
+      border-radius: 8px;
+      background: #e3f2fd;
+    }
+    .advice {
+      display: none;
+      color: red;
+      font-weight: bold;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="section">
+    <h2>💰 Monthly Setup</h2>
+    <label for="salary">Salary: </label>
+    <input type="number" id="salary" placeholder="e.g. 50000"> <br><br>
+    <label for="budget">Budget for Expenses: </label>
+    <input type="number" id="budget" placeholder="e.g. 30000"> <br><br>
+    <button id="saveBudget">Save</button>
+    <p id="budgetInfo" style="display:none; font-weight: bold;"></p>
+  </div>
+
+  <div class="section">
+    <h2>🧾 Add Expense</h2>
+    <input type="text" id="category" placeholder="Category (e.g. Food)">
+    <input type="number" id="amount" placeholder="Amount">
+    <button id="addExpense">Add</button>
+    <div class="advice" id="financialAdvice"></div>
+  </div>
+
+  <div class="section">
+    <h2>📊 Your Expenses</h2>
+    <div id="expensesList"></div>
+    <p id="totalExpenses"><strong>Total: </strong>Rs. 0</p>
+  </div>
+
+  <script>
+    let total = 0;
+    let budget = 0;
+
+    $("#saveBudget").click(function() {
+      let salary = parseInt($("#salary").val());
+      budget = parseInt($("#budget").val());
+
+      if (salary && budget && budget <= salary) {
+        $("#budgetInfo")
+          .text("✅ Budget of Rs. " + budget + " saved.")
+          .css("color", "green")
+          .slideDown()
+          .delay(1500)
+          .slideUp();
+      } else {
+        $("#budgetInfo")
+          .text("⚠️ Invalid values. Budget must be less than or equal to salary.")
+          .css("color", "red")
+          .fadeIn()
+          .delay(1500)
+          .fadeOut();
+      }
+    });
+
+    $("#addExpense").click(function() {
+      let category = $("#category").val();
+      let amount = parseInt($("#amount").val());
+
+      if (category && amount > 0) {
+        total += amount;
+
+        // Append expense item with animation
+        $("#expensesList")
+          .append(`<div><strong>${category}</strong>: Rs. ${amount}</div>`)
+          .children(":last")
+          .hide()
+          .slideDown("slow");
+
+        $("#totalExpenses").html(`<strong>Total:</strong> Rs. ${total}`);
+
+        // Show advice if budget exceeded
+        if (total > budget) {
+          $("#financialAdvice")
+            .text("⚠️ You've exceeded your budget. Cut down on non-essential spending.")
+            .fadeIn()
+            .css("background", "#ffe0e0")
+            .animate({ fontSize: "16px", padding: "10px" }, 300);
+        } else {
+          $("#financialAdvice").fadeOut();
+        }
+
+        // Reset input fields with chaining
+        $("#category, #amount").val("").fadeOut(100).fadeIn(100);
+      }
+    });
+  </script>
+
+</body>
+</html>

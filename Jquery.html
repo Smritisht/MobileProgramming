@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Nested Fade-In Divs</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    body {
+      text-align: center;
+      padding: 30px;
+    }
+
+    .box {
+      display: none;
+      margin: auto;
+      transition: all 1s ease-in-out;
+    }
+
+    #div1 { width: 500px; padding: 50px; background-color: darkblue; }
+    #div2 { width: 400px; padding: 40px; background-color: darkgreen; }
+    #div3 { width: 300px; padding: 30px; background-color: rgb(240, 240, 44); }
+    #div4 { width: 200px; padding: 20px; background-color: purple; }
+    #div5 { width: 100px; padding: 10px; background-color: black; }
+
+    button {
+      padding: 10px 20px;
+      margin-bottom: 20px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <button id="startBtn">Start Animation</button>
+
+  <!-- Nested div structure -->
+  <div id="div1" class="box">
+    <div id="div2" class="box">
+      <div id="div3" class="box">
+        <div id="div4" class="box">
+          <div id="div5" class="box">
+            <!-- No inner text -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    $(document).ready(function () {
+      $("#startBtn").click(function () {
+        const divs = ["#div1", "#div2", "#div3", "#div4", "#div5"];
+        let i = 0;
+
+        function showNextDiv() {
+          if (i < divs.length) {
+            $(divs[i]).fadeIn(800, function () {
+              i++;
+              setTimeout(showNextDiv, 800); // delay before showing next
+            });
+          }
+        }
+
+        showNextDiv();
+        $(this).prop("disabled", true);
+      });
+    });
+  </script>
+
+</body>
+</html>

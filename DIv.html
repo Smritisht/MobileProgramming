@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    .main-container {
+      width: 300px;
+      padding: 20px;
+      background-color: #4CAF50;
+      color: white;
+      text-align: center;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .inner-div {
+      display: none;
+      margin-top: 10px;
+      padding: 15px;
+      background-color: #2196F3;
+      border-radius: 8px;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Main clickable container -->
+<div class="main-container" onclick="showNextInnerDiv()">
+  Click to show next
+  <!-- Hidden inner divs inside this main div -->
+  <div class="inner-div">This is Inner Div 1</div>
+  <div class="inner-div">This is Inner Div 2</div>
+  <div class="inner-div">This is Inner Div 3</div>
+</div>
+
+<script>
+  let currentIndex = 0;
+
+  function showNextInnerDiv() {
+    const innerDivs = document.querySelectorAll('.main-container .inner-div');
+    if (currentIndex < innerDivs.length) {
+      innerDivs[currentIndex].style.display = 'block';
+      currentIndex++;
+    }
+  }
+</script>
+
+</body>
+</html>
