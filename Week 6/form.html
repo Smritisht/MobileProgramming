@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Firebase Realtime Database - Employee Records</title>
+</head>
+<body>
+    <h1>Employee Management System (Firebase Realtime Database)</h1>
+    <script type="module" src="main.js"></script>
+
+    <h2>Add New Employee</h2>
+    <input type="text" id="emp-id" placeholder="Employee ID"/>
+    <input type="text" id="emp-name" placeholder="Full Name"/>
+    <input type="text" id="emp-dept" placeholder="Department"/>
+    <input type="email" id="emp-email" placeholder="Email Address"/>
+    <button onclick="addEmployee(
+        document.getElementById('emp-id').value,
+        document.getElementById('emp-name').value,
+        document.getElementById('emp-dept').value,
+        document.getElementById('emp-email').value
+    )">Add Employee</button>
+
+    <h2>View Employee Details</h2>
+    <input type="text" id="view-id" placeholder="Employee ID"/>
+    <button onclick="viewEmployee(
+        document.getElementById('view-id').value
+    )">View Employee</button>
+
+    <h2>Update Employee Info</h2>
+    <input type="text" id="update-id" placeholder="Employee ID"/>
+    <input type="text" id="update-name" placeholder="New Name"/>
+    <input type="text" id="update-dept" placeholder="New Department"/>
+    <input type="email" id="update-email" placeholder="New Email"/>
+    <button onclick="updateEmployee(
+        document.getElementById('update-id').value,
+        document.getElementById('update-name').value,
+        document.getElementById('update-dept').value,
+        document.getElementById('update-email').value
+    )">Update Employee</button>
+    
+    <h2>Remove Employee</h2>
+    <input type="text" id="delete-id" placeholder="Employee ID"/>
+    <button onclick="removeEmployee(
+        document.getElementById('delete-id').value
+    )">Delete Employee</button>
+</body>
+</html>
