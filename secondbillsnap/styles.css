@@ -1,0 +1,740 @@
+/* Custom CSS for BillSnapAI Website */
+
+:root {
+  --primary-color: #3a7dff;
+  --primary-dark: #1f3c88;
+  --secondary-color: #4caf83;
+  --accent-color: #f5b841;
+  --bg-light: #f9fafb;
+  --bg-dark: #1e1e1e;
+  --text-primary: #2c2c2c;
+  --text-secondary: #6b7280;
+  --success-color: #81e6d9;
+  --warning-color: #ff6b6b;
+}
+
+/* Typography */
+body {
+  font-family: "Roboto", sans-serif;
+  font-weight: 400;
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.hero-title {
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+}
+
+.hero-subtitle {
+  font-size: 1.25rem;
+  font-weight: 300;
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+}
+
+.section-title {
+  font-size: 2.5rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.section-subtitle {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  font-weight: 300;
+}
+
+/* Custom Button Styles */
+.btn-primary {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  font-family: "Poppins", sans-serif;
+  font-weight: 500;
+  padding: 12px 24px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-dark);
+  border-color: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(58, 125, 255, 0.3);
+}
+
+.btn-outline-primary {
+  color: var(--primary-color);
+  border-color: var(--primary-color);
+  font-family: "Poppins", sans-serif;
+  font-weight: 500;
+  padding: 12px 24px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-primary:hover {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  transform: translateY(-2px);
+}
+
+.btn-cta {
+  padding: 8px 20px;
+  font-weight: 500;
+  border-radius: 6px;
+}
+
+/* Enhanced Dashboard Button Styles for better visibility */
+.dashboard-btn {
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)) !important;
+  box-shadow: 0 8px 25px rgba(58, 125, 255, 0.3);
+  border: 3px solid rgba(255, 255, 255, 0.2);
+  position: relative;
+  overflow: hidden;
+  width: 140px; /* Increased size */
+  height: 140px; /* Increased size */
+  font-size: 3.5rem; /* Larger icon */
+}
+
+.dashboard-btn::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transform: rotate(45deg);
+  transition: all 0.6s ease;
+  opacity: 0;
+}
+
+.dashboard-btn:hover::before {
+  animation: shimmer 1.5s ease-in-out;
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%) translateY(-100%) rotate(45deg);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100%) translateY(100%) rotate(45deg);
+    opacity: 0;
+  }
+}
+
+.dashboard-btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 15px 35px rgba(58, 125, 255, 0.4);
+}
+
+/* Navigation */
+.navbar {
+  padding: 1rem 0;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.navbar-brand {
+  font-family: "Poppins", sans-serif;
+  font-size: 1.5rem;
+  color: var(--primary-color) !important;
+}
+
+.nav-link {
+  font-weight: 500;
+  color: var(--text-primary) !important;
+  margin: 0 0.5rem;
+  transition: color 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--primary-color) !important;
+}
+
+.navbar-nav .nav-link {
+  font-weight: 500;
+  color: var(--text-primary) !important;
+  margin: 0 0.75rem;
+  padding: 0.5rem 1rem !important;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+  color: var(--primary-color) !important;
+  background-color: rgba(58, 125, 255, 0.1);
+  transform: translateY(-1px);
+}
+
+.navbar-nav .nav-link.active::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 2px;
+  background-color: var(--primary-color);
+  border-radius: 1px;
+}
+
+/* Hero Section */
+.hero-section {
+  background: linear-gradient(135deg, var(--bg-light) 0%, #ffffff 100%);
+  padding-top: 80px;
+}
+
+.hero-buttons .btn {
+  min-width: 200px;
+}
+
+.hero-image {
+  text-align: center;
+  position: relative;
+  padding: 2rem 0;
+}
+
+.hero-image::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  border-radius: 30px;
+  opacity: 0.1;
+  z-index: -1;
+  transform: rotate(-5deg);
+}
+
+.hero-image::after {
+  content: "";
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  right: 20px;
+  bottom: 20px;
+  background: linear-gradient(45deg, var(--secondary-color), var(--accent-color));
+  border-radius: 25px;
+  opacity: 0.05;
+  z-index: -1;
+  transform: rotate(5deg);
+}
+
+/* Features Overview */
+.features-overview {
+  padding: 80px 0;
+}
+
+.features-overview .section-title {
+  font-size: 2.8rem; /* Increased size */
+  font-weight: 700;
+  margin-bottom: 1.2rem;
+}
+
+.features-overview .section-subtitle {
+  font-size: 1.2rem; /* Increased size */
+  color: var(--text-secondary);
+  font-weight: 300;
+  margin-bottom: 3rem;
+}
+
+.feature-card {
+  text-align: center;
+  padding: 3rem 2rem; /* Increased padding for better spacing */
+  border-radius: 16px;
+  transition: all 0.3s ease;
+  height: 100%;
+  background: white;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(58, 125, 255, 0.1);
+}
+
+.feature-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+  border-color: var(--primary-color);
+}
+
+.feature-card:hover .dashboard-btn {
+  transform: translateY(-3px) scale(1.1);
+  box-shadow: 0 15px 35px rgba(58, 125, 255, 0.5);
+}
+
+.feature-card h4 {
+  font-size: 1.5rem; /* Increased from 1.25rem */
+  margin-bottom: 1.2rem;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.feature-card p {
+  color: var(--text-secondary);
+  font-size: 1.05rem; /* Increased from 0.95rem */
+  line-height: 1.7;
+}
+
+.feature-icon {
+  width: 140px; /* Increased from 100px */
+  height: 140px; /* Increased from 100px */
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 2rem; /* Increased margin */
+  color: white;
+  font-size: 3.5rem; /* Increased from 2.5rem */
+  position: relative;
+  border: 4px solid rgba(255, 255, 255, 0.2);
+}
+
+.feature-icon::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  right: -5px;
+  bottom: -5px;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  border-radius: 50%;
+  opacity: 0.3;
+  z-index: -1;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.3;
+  }
+}
+
+/* Feature Badge */
+.feature-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: white;
+  padding: 1rem 2rem; /* Increased padding */
+  border-radius: 30px; /* More rounded */
+  font-size: 1.1rem; /* Increased font size */
+  font-weight: 600;
+  margin-bottom: 1.8rem; /* Increased margin */
+  box-shadow: 0 8px 25px rgba(58, 125, 255, 0.4); /* Enhanced shadow */
+  transition: all 0.3s ease;
+  border: 2px solid rgba(255, 255, 255, 0.2); /* Added border */
+}
+
+.feature-badge:hover {
+  transform: translateY(-3px) scale(1.02); /* Enhanced hover effect */
+  box-shadow: 0 12px 35px rgba(58, 125, 255, 0.5);
+}
+
+/* Feature List Enhancements */
+.feature-list {
+  list-style: none;
+  padding: 0;
+}
+
+.feature-list li {
+  padding: 0.75rem 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  display: flex;
+  align-items: flex-start;
+}
+
+.feature-list li i {
+  margin-top: 0.2rem;
+  flex-shrink: 0;
+}
+
+/* Feature Button Title */
+.feature-btn-title {
+  font-size: 1.8rem !important; /* Much larger than default 1.5rem */
+  font-weight: 700 !important; /* Bolder weight */
+  margin-bottom: 1.5rem !important;
+  color: var(--text-primary) !important;
+  text-transform: uppercase; /* Makes text more prominent */
+  letter-spacing: 0.5px; /* Better readability */
+  line-height: 1.3 !important;
+}
+
+/* Demo Section */
+.demo-section {
+  padding: 100px 0;
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+}
+
+.demo-video {
+  position: relative;
+  display: inline-block;
+}
+
+.video-placeholder {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+  border: 3px solid white;
+}
+
+.play-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100px;
+  height: 100px;
+  background: var(--primary-color);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 2.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 30px rgba(58, 125, 255, 0.4);
+}
+
+.play-button:hover {
+  background: var(--primary-dark);
+  transform: translate(-50%, -50%) scale(1.1);
+  box-shadow: 0 15px 40px rgba(58, 125, 255, 0.6);
+}
+
+/* App Store Badges */
+.app-store-badges img {
+  height: 50px;
+  width: auto;
+  border-radius: 8px;
+  transition: transform 0.3s ease;
+}
+
+.app-store-badges img:hover {
+  transform: scale(1.05);
+}
+
+/* CTA Section */
+.cta-section {
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: white;
+  padding: 80px 0;
+}
+
+.cta-title {
+  color: white;
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.cta-subtitle {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+}
+
+.cta-section .btn-primary {
+  background: white;
+  color: var(--primary-color);
+  border-color: white;
+}
+
+.cta-section .btn-primary:hover {
+  background: var(--bg-light);
+  color: var(--primary-dark);
+  border-color: var(--bg-light);
+}
+
+.cta-section .btn-outline-primary {
+  color: white;
+  border-color: white;
+}
+
+.cta-section .btn-outline-primary:hover {
+  background: white;
+  color: var(--primary-color);
+}
+
+/* Footer */
+.footer {
+  background-color: var(--bg-dark) !important;
+}
+
+.text-light-50 {
+  color: rgba(255, 255, 255, 0.7) !important;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.text-light-50:hover {
+  color: var(--primary-color) !important;
+}
+
+.social-links a {
+  font-size: 1.2rem;
+  transition: color 0.3s ease;
+}
+
+.social-links a:hover {
+  color: var(--primary-color) !important;
+}
+
+.newsletter-form .form-control {
+  border-radius: 6px 0 0 6px;
+  border: none;
+  padding: 12px 16px;
+}
+
+.newsletter-form .btn {
+  border-radius: 0 6px 6px 0;
+  padding: 12px 20px;
+}
+
+/* Phone Mockup Styles */
+.phone-mockup {
+  max-width: 350px;
+  height: auto;
+  border-radius: 25px;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+  transition: all 0.4s ease;
+  border: 4px solid rgba(255, 255, 255, 0.1);
+}
+
+.phone-mockup:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 35px 70px rgba(0, 0, 0, 0.25);
+}
+
+.phone-container {
+  text-align: center;
+  position: relative;
+}
+
+.phone-container::before {
+  content: "";
+  position: absolute;
+  top: -40px;
+  left: -40px;
+  right: -40px;
+  bottom: -40px;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  border-radius: 35px;
+  opacity: 0.08;
+  z-index: -1;
+  transition: all 0.4s ease;
+}
+
+.phone-container:hover::before {
+  opacity: 0.12;
+  transform: scale(1.02);
+}
+
+/* Expense Chart Container */
+.expense-chart-container {
+  text-align: center;
+  position: relative;
+}
+
+.expense-chart-container img {
+  border-radius: 15px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.expense-chart-container img:hover {
+  transform: scale(1.02);
+}
+
+/* Support Page Specific Styles */
+.contact-form {
+  background: white;
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.contact-form .form-control,
+.contact-form .form-select {
+  border-radius: 8px;
+  border: 2px solid #e5e7eb;
+  padding: 12px 16px;
+  transition: border-color 0.3s ease;
+}
+
+.contact-form .form-control:focus,
+.contact-form .form-select:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 0.2rem rgba(58, 125, 255, 0.25);
+}
+
+.accordion-button {
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.accordion-button:not(.collapsed) {
+  background-color: rgba(58, 125, 255, 0.1);
+  color: var(--primary-color);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 2.2rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.1rem;
+  }
+
+  .section-title {
+    font-size: 2rem; /* Increased for mobile */
+  }
+
+  .hero-buttons .btn {
+    min-width: auto;
+    width: 100%;
+    margin-bottom: 1rem;
+  }
+
+  .feature-card {
+    margin-bottom: 2rem;
+  }
+
+  .feature-card h4 {
+    font-size: 1.3rem; /* Maintained larger size on mobile */
+  }
+
+  .feature-icon {
+    width: 120px; /* Larger than before on mobile */
+    height: 120px;
+    font-size: 3rem; /* Larger icon on mobile */
+  }
+
+  .dashboard-btn {
+    width: 120px; /* Larger than before on mobile */
+    height: 120px;
+    font-size: 3rem; /* Larger icon on mobile */
+  }
+
+  .play-button {
+    width: 80px;
+    height: 80px;
+    font-size: 2rem;
+  }
+
+  .feature-badge {
+    font-size: 1.6rem !important; /* Maintained large size on mobile */
+  }
+
+  .feature-btn-title {
+    font-size: 1.6rem !important; /* Maintained large size on mobile */
+  }
+}
+
+@media (max-width: 576px) {
+  .hero-title {
+    font-size: 1.9rem;
+  }
+
+  .section-title {
+    font-size: 1.8rem; /* Increased for small mobile */
+  }
+
+  .phone-mockup {
+    max-width: 220px;
+  }
+
+  .feature-icon {
+    width: 110px; /* Still larger than original */
+    height: 110px;
+    font-size: 2.8rem;
+  }
+
+  .dashboard-btn {
+    width: 110px;
+    height: 110px;
+    font-size: 2.8rem;
+  }
+
+  .play-button {
+    width: 80px;
+    height: 80px;
+    font-size: 2rem;
+  }
+
+  .feature-badge {
+    font-size: 0.9rem; /* Still larger than original */
+    padding: 0.6rem 1.2rem;
+  }
+
+  .feature-card h4 {
+    font-size: 1.2rem; /* Maintained good size on small screens */
+  }
+
+  .feature-btn-title {
+    font-size: 1.4rem !important; /* Still prominent on small screens */
+  }
+}
+
+/* Animation Classes */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.6s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Utility Classes */
+.text-primary-custom {
+  color: var(--primary-color) !important;
+}
+
+.bg-primary-custom {
+  background-color: var(--primary-color) !important;
+}
+
+.text-secondary-custom {
+  color: var(--secondary-color) !important;
+}
+
+.bg-secondary-custom {
+  background-color: var(--secondary-color) !important;
+}
